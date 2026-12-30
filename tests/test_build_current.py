@@ -44,6 +44,9 @@ class BuildTreeGuards(unittest.TestCase):
                 self.assertLess(applied.index('frequency-copy-lang.patch'), applied.index('large-bubble-menus.patch'))
                 self.assertEqual(applied.count('dtmf-dcs-ctcss-only.patch'), 1)
                 self.assertLess(applied.index('large-bubble-menus.patch'), applied.index('dtmf-dcs-ctcss-only.patch'))
+                self.assertEqual(applied[-3:], ['dtmf-dcs-ctcss-only.patch', 'radio-channel-delete.patch',
+                                                'aprs-beacon-formats.patch'])
+                self.assertNotIn('aprs-lora-beacon-format.patch', applied)
                 self.assertEqual(applied.count('radio-issues-dec14.patch'), 1)
                 self.assertEqual(applied.count('ysf-room-memory.patch'), 1)
                 self.assertEqual(applied.count('p25-trunk-manual-hold.patch'), 1)

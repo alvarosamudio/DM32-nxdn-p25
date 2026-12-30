@@ -118,6 +118,25 @@ between the channel's own NAC/RAN and every NAC/RAN, keeping the TX one.
 | System ID | - | - | 3 hex digits, from the system's administrator (or RadioReference); 0 hears any (receive only) |
 | Unit ID | the channel's ID, else the radio's DMR ID | the same; NXDN needs 1-65519 | the same: **the ID the administrator assigned you** |
 
+## Deleting a channel and selecting APRS formats
+
+In **Channels**, open a saved channel with **OK** and press **#** outside a field.
+**Cancel** is selected first. Select **Yes, delete** and press **OK** to delete
+the channel from the radio and all zones. Its number becomes available again.
+The other channels keep their order. To remove it from just one zone, edit the zone.
+Wait for **Channel deleted** before reusing the number.
+
+The last rows of **Tools > APRS** select the position format. On **Beacon format**,
+press **OK** to switch between **Base-91** and **Uncompressed** for AX.25. On
+**DMR protocol**, choose **Motorola LRRP** or **ETSI UDT** according to your network.
+On narrow screens, look for **Format** and **DMR mode**. The rows depend on the
+available APRS backends. Switching formats saves the choice without sending
+a beacon or changing the previous digit shortcuts.
+
+The separate LoRa part of the APRS patch requires an app absent from this source
+revision. It remains in `integration/current/aprs-lora-beacon-format.patch` and is
+skipped on this radio.
+
 ## FM tones and DTMF
 
 Press **\*** then **3** to edit tones. Use **#** to select TX, RX or both,

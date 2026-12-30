@@ -803,6 +803,11 @@ def main():
 	run('git', 'apply', '--binary', '-C1', PATCH_DIR / 'frequency-copy-lang.patch', cwd=tree)
 	run('git', 'apply', '--binary', PATCH_DIR / 'large-bubble-menus.patch', cwd=tree)
 	run('git', 'apply', '--binary', PATCH_DIR / 'dtmf-dcs-ctcss-only.patch', cwd=tree)
+	run('git', 'apply', '--binary', PATCH_DIR / 'radio-channel-delete.patch', cwd=tree)
+	run('git', 'apply', '--binary', PATCH_DIR / 'aprs-beacon-formats.patch', cwd=tree)
+	# The optional LoRa app and its settings layout are absent from this pin.
+	if (tree / 'apps/lora.c').is_file():
+		run('git', 'apply', '--binary', PATCH_DIR / 'aprs-lora-beacon-format.patch', cwd=tree)
 	version = out('git', 'rev-parse', '--short=8', 'HEAD', cwd=ROOT)
 	git_time = out('git', 'log', '-1', '--format=%ct', 'HEAD', cwd=ROOT)
 	p25_phase2_options = ()
