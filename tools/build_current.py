@@ -764,6 +764,7 @@ def main():
 	run('git', 'apply', '--binary', PATCH_DIR / 'dtmf-rollover.patch', cwd=tree)
 	run('git', 'apply', '--binary', PATCH_DIR / 'caller-startup.patch', cwd=tree)
 	run('git', 'apply', '--binary', '-C1', PATCH_DIR / 'display-and-radio-options.patch', cwd=tree)
+	run('git', 'apply', '--binary', '-C1', PATCH_DIR / 'aprs-heard-and-fm-settle.patch', cwd=tree)
 	run('git', 'apply', '--binary', PATCH_DIR / 'zone-bulk.patch', cwd=tree)
 	if args.dmr_log:
 		run('git', 'apply', '--binary', '-C1', PATCH_DIR / 'dmr-rx-log.patch', cwd=tree)
