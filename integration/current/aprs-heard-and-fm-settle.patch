@@ -141,38 +141,21 @@
  	} else
 --- a/tests/host/radioListenBandsTest.c
 +++ b/tests/host/radioListenBandsTest.c
-@@ -44,7 +44,7 @@
- static struct {
- 	bool on, audio, dead, status_fail;
- 	uint32_t khz, sig_khz;
--	uint32_t settle_ms, tuned_ms;
-+	uint32_t settle_ms, tuned_ms, level_ms;
- 	uint8_t rssi, volume;
- 	int power_calls, tune_calls, peeks;
- 	uint32_t peek_home;
-@@ -95,7 +95,7 @@
- 	memset(st, 0, sizeof(*st));
- 	st->khz = bc.khz;
- 	st->tuning = now - bc.tuned_ms < bc.settle_ms;
--	st->rssi = bc.sig_khz != 0 && bc.sig_khz == bc.khz ? bc.rssi : 5;
-+	st->rssi = now - bc.tuned_ms >= bc.level_ms && bc.sig_khz != 0 && bc.sig_khz == bc.khz ? bc.rssi : 5;
- 	if (bc.rds_khz != 0 && (bc.rds_khz == bc.khz || bc.rds_khz == bc.peek_home)) {
- 		st->pi = bc.pi;
- 		st->ps = bc.ps;
-@@ -1139,6 +1139,16 @@
+@@ -1139,6 +1139,17 @@
  	run(RADIO_POLL_MS);
  	CHECK(sm.view.scan_phase == SCAN_PH_HOLD && sm.view.state == RS_RX && bc.audio && bc.khz == 88100);
  	req(RREQ_SCAN, RSCAN_STOP);
 +
 +	// The frequency is ready immediately but the station level arrives at the fourth poll.
 +	bc.settle_ms = 0;
-+	bc.level_ms = 100;
++	bc.rssi = 5;
 +	req(RREQ_VFO_SET, 107900000);
 +	scan_range(88100000, 107900000);
-+	run(100);
++	run(75);
++	bc.rssi = 70;
++	run(25);
 +	CHECK(bc.khz == 88100 && sm.view.scan_phase == SCAN_PH_HOLD && bc.audio);
 +	req(RREQ_SCAN, RSCAN_STOP);
-+	bc.level_ms = 0;
  
  	// A manually entered off-grid frequency should not shift the scan's channel grid.
  	bc.settle_ms = 0;
