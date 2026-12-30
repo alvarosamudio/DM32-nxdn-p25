@@ -36,8 +36,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: donttellmeimcute/dm32-web-cps-flasher
-          # Includes the WIRES-X labels, current catalogs and stack budget for extended fonts.
-          ref: 06836edf2bdc97947cd5efd67d7fcb565e9753d9
+          # Includes the FM tone labels and reproduces the Phase 2 units overlay.
+          ref: e368f1e0301f2156c966ae433bd3a4c2ed0666ee
           path: builder
           sparse-checkout: tools/languages
           persist-credentials: false

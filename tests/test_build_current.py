@@ -42,6 +42,8 @@ class BuildTreeGuards(unittest.TestCase):
                 self.assertEqual(applied.count('factory-centered-scroll-ci.patch'), 1)
                 self.assertEqual(applied.count('large-bubble-menus.patch'), 1)
                 self.assertLess(applied.index('frequency-copy-lang.patch'), applied.index('large-bubble-menus.patch'))
+                self.assertEqual(applied.count('dtmf-dcs-ctcss-only.patch'), 1)
+                self.assertLess(applied.index('large-bubble-menus.patch'), applied.index('dtmf-dcs-ctcss-only.patch'))
                 self.assertEqual(applied.count('radio-issues-dec14.patch'), 1)
                 self.assertEqual(applied.count('ysf-room-memory.patch'), 1)
                 self.assertEqual(applied.count('p25-trunk-manual-hold.patch'), 1)

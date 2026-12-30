@@ -118,6 +118,20 @@ between the channel's own NAC/RAN and every NAC/RAN, keeping the TX one.
 | System ID | - | - | 3 hex digits, from the system's administrator (or RadioReference); 0 hears any (receive only) |
 | Unit ID | the channel's ID, else the radio's DMR ID | the same; NXDN needs 1-65519 | the same: **the ID the administrator assigned you** |
 
+## FM tones and DTMF
+
+Press **\*** then **3** to edit tones. Use **#** to select TX, RX or both,
+**P1** or **Left** to switch between CTCSS and DCS, and **Up** or **Down**
+to apply a value. Press **OK** to close.
+
+The channel editor has separate **RX CTCSS**, **RX DCS**, **TX CTCSS** and
+**TX DCS** rows. Each direction stores one tone. For example, type **885**
+for 88.5 Hz or enter **023** in a DCS row for D023N. One step up selects
+D023I. DCS accepts only digits 0 through 7.
+
+With TX DCS active, builds with APRS AFSK generate the DTMF digit in the
+audio stream so that the radio keeps the configured DCS level.
+
 ## MDC-1200 PTT ID on FM channels
 
 An FM channel can send an MDC-1200 ID burst so that dispatch consoles and radios that decode MDC-1200 show who is
