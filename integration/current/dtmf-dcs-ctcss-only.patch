@@ -884,11 +884,10 @@ index 4599194..b0ee866 100644
  With a DCS code, the radio stays on the air for 0.3 s after you release PTT and sends the DCS turn-off tone.
  Radios set to the same code close their squelch on it, so they don't hear a noise burst at the end.
 diff --git a/platform/hrc7000/hrc_afsk.c b/platform/hrc7000/hrc_afsk.c
-index b589350..3f0ee59 100644
+index b589350..e7b2e6a 100644
 --- a/platform/hrc7000/hrc_afsk.c
 +++ b/platform/hrc7000/hrc_afsk.c
-@@ -51,6 +51,11 @@ static bool irq_set;
- // the full FIFO refused waits in chunk[] for the next tick: the modulator's phase has moved past it
+@@ -52,8 +52,19 @@ static bool irq_set;
  static int16_t chunk[C7_PROMPT_CHUNK];
  static bool pending;
 +#if CONFIG_DTMF
@@ -899,24 +898,16 @@ index b589350..3f0ee59 100644
  
  static void fill(void)
  {
-@@ -59,7 +64,14 @@ static void fill(void)
- 			if (done) {
- 				return;
- 			}
--			size_t n = afsk_mod_fsk(&mod, tones, nbits, amp, AFSK_MARK_HZ, space_hz, chunk, C7_PROMPT_CHUNK);
-+			size_t n;
+ 	for (;;) {
 +#if CONFIG_DTMF
-+			if (pair) {
-+				afsk_pcm_pair(pair_phase, pair_step, pair_gain, chunk, C7_PROMPT_CHUNK);
-+				n = C7_PROMPT_CHUNK;
-+			} else
++		if (pair && !pending) {
++			afsk_pcm_pair(pair_phase, pair_step, pair_gain, chunk, C7_PROMPT_CHUNK);
++			pending = true;
++		}
 +#endif
-+				n = afsk_mod_fsk(&mod, tones, nbits, amp, AFSK_MARK_HZ, space_hz, chunk, C7_PROMPT_CHUNK);
- 			if (n == 0) {
- 				done = true;
- 				return;
-@@ -106,6 +118,21 @@ static bool route(bool on)
- 	return true;
+ 		if (!pending) {
+ 			if (done) {
+@@ -107,4 +118,19 @@ static bool route(bool on)
  }
  
 +static void start_stream(void)
@@ -936,9 +927,7 @@ index b589350..3f0ee59 100644
 +
  static bool tx_start(const uint8_t *t, uint16_t n, uint16_t baud, uint16_t mark, uint16_t space, uint8_t level)
  {
- 	// 1200 baud with the mark at 1200 Hz: Bell 202 (space 2200 Hz), or MDC-1200 (space 1800 Hz, core/mdc)
-@@ -124,17 +151,7 @@ static bool tx_start(const uint8_t *t, uint16_t n, uint16_t baud, uint16_t mark,
- 	afsk_mod_init(&mod, 8000u);
+@@ -125,15 +151,5 @@ static bool tx_start(const uint8_t *t, uint16_t n, uint16_t baud, uint16_t mark,
  	if (space == AFSK_SPACE_HZ)
  		afsk_mod_mark_gain(&mod, hooks->mark_q12);	// (MDC-1200's 1800 Hz space: not measured, left alone)
 -	done = false;
@@ -955,9 +944,7 @@ index b589350..3f0ee59 100644
 +	start_stream();
  	return true;
  }
- 
-@@ -148,11 +165,40 @@ static void tx_stop(void)
- 	uint32_t s = hrc_irq_save();
+@@ -149,4 +165,7 @@ static void tx_stop(void)
  	hrc_timer_stop(TIMER_AFSK);
  	busy = false;
 +#if CONFIG_DTMF
@@ -965,7 +952,7 @@ index b589350..3f0ee59 100644
 +#endif
  	hrc_irq_restore(s);
  	if (routed) {
- 		route(false);
+@@ -154,4 +173,30 @@ static void tx_stop(void)
  	}
  }
 +
@@ -996,7 +983,6 @@ index b589350..3f0ee59 100644
 +#endif
  #endif
  
- #if (CONFIG_APRS_RX || CONFIG_CW) && CONFIG_DMR
 diff --git a/platform/hrc7000/hrc_afsk.h b/platform/hrc7000/hrc_afsk.h
 index 3d4c3d2..d486136 100644
 --- a/platform/hrc7000/hrc_afsk.h
