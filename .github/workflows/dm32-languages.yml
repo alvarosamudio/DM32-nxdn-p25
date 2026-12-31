@@ -36,8 +36,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: donttellmeimcute/dm32-web-cps-flasher
-          # Keep the APRS receive, position and repeater labels in sync with this firmware.
-          ref: 679fefa8f1ba63aadc0ca3d527908e5d3727eb63
+          # Keep APRS radio labels and the reduced profiles' task and heap allocations together.
+          ref: 3f5cb43fef27ba305022c1ff068305729b43db08
           path: builder
           sparse-checkout: tools/languages
           persist-credentials: false
