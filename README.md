@@ -2,6 +2,8 @@
 
 **[TETRA RX · DM-32UV y DM-1801 Pro](docs/tetra-rx.md)** · Perfil experimental TMO/DMO, solo recepción. Incluye TMO y DMO en el VFO, canales de memoria, CPS y voz en claro con las tablas de ETSI que añade el usuario en el flasher.
 
+**[LoRa APRS y sintonía automática](docs/tetra-rx.md#lora-aprs)** · El perfil TETRA RX del DM-32UV incorpora LoRa APRS. Las versiones con APRS analógico permiten escuchar la frecuencia de paquetes y recuperar el canal de voz al pulsar PTT. La sintonía automática viene desactivada.
+
 [![Regálame un radio en Throne](https://img.shields.io/badge/Throne-Reg%C3%A1lame%20un%20radio-ff69b4?style=for-the-badge)](https://throne.com/lyraarsgoetia) [![Apóyame en Ko-fi](https://img.shields.io/badge/Ko--fi-Ap%C3%B3yame-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/lyraarsgoetia)
 
 **¿Quieres firmware para tu radio?** Regálamelo desde mi lista de deseos y lo porto: **<https://throne.com/lyraarsgoetia>** · *Want firmware for your radio? Gift it from my wishlist and I'll port it.*

@@ -557,7 +557,7 @@ def main():
 	                help='write the 220–230 MHz bench build with a separate name and output directory')
 	ap.add_argument('--monitor-cw-tests-only', action='store_true',
 	                help='run native Monitor Scan/CW regression tests without fetching or building firmware')
-	ap.add_argument('--tetra', action='store_true', help='experimental receive-only TETRA, English and Spanish')
+	ap.add_argument('--tetra', action='store_true', help='TETRA RX + LoRa APRS on DM32, English and Spanish')
 	ap.add_argument('--tetra-board', choices=('dm32', 'dm1801pro'), default='dm32',
 	                help='select the handheld for --tetra')
 	args = ap.parse_args()
@@ -806,9 +806,13 @@ def main():
 	run('git', 'apply', '--binary', PATCH_DIR / 'dtmf-dcs-ctcss-only.patch', cwd=tree)
 	run('git', 'apply', '--binary', PATCH_DIR / 'radio-channel-delete.patch', cwd=tree)
 	run('git', 'apply', '--binary', PATCH_DIR / 'aprs-beacon-formats.patch', cwd=tree)
-	# The optional LoRa app and its settings layout are absent from this pin.
-	if (tree / 'apps/lora.c').is_file():
-		run('git', 'apply', '--binary', PATCH_DIR / 'aprs-lora-beacon-format.patch', cwd=tree)
+	# Keep each target's existing receiver and codeplug layout. Only the opt-in
+	# TETRA build on this board also links the foreground LoRa APRS modem.
+	if args.tetra_board == 'dm32':
+		run('git', 'apply', '--binary', '-C1', PATCH_DIR / 'aprs-rx-auto-tune.patch', cwd=tree)
+		if args.tetra:
+			run('git', 'apply', '--binary', PATCH_DIR / 'tetra-lora-aprs.patch', cwd=tree)
+		run('python3', tree / 'tools/i18n.py', '--sync', cwd=tree)
 	version = out('git', 'rev-parse', '--short=8', 'HEAD', cwd=ROOT)
 	git_time = out('git', 'log', '-1', '--format=%ct', 'HEAD', cwd=ROOT)
 	p25_phase2_options = ()
