@@ -2101,7 +2101,7 @@ new file mode 100644
 +		return;
 +	lora_release();
 +	aprs_lora_link(false);
-+	xSemaphoreTake(lock, portMAX_DELAY);	// after the APRS lock, which the UI takes inside this one
++	xSemaphoreTake(lock, portMAX_DELAY);	// a screen being drawn is finished first
 +	ready = false;
 +	work = NULL;
 +	board.vocoder->reclaim_window();
